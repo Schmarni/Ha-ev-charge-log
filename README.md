@@ -1,4 +1,15 @@
+<p align="center">
+  <img src="docs/logo.png" alt="EV Charge Log" width="460">
+</p>
+
 # EV Charge Log (EV-Ladebuch) for Home Assistant
+
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
+[![Release](https://img.shields.io/github/v/release/Schmarni/Ha-ev-charge-log)](https://github.com/Schmarni/Ha-ev-charge-log/releases)
+[![License](https://img.shields.io/github/license/Schmarni/Ha-ev-charge-log)](LICENSE)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.3%2B-18BCF2.svg)](https://www.home-assistant.io/)
+[![evcc](https://img.shields.io/badge/evcc-supported-1fb57a.svg)](https://evcc.io/)
+[![Blog](https://img.shields.io/badge/Blog-steve--schumann.de-0b7d8c.svg)](https://steve-schumann.de/blog/ev-ladebuch)
 
 Note: This is an early test version – feedback welcome via Issues.
 
