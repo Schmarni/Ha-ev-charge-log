@@ -1,6 +1,6 @@
 # EV Charge Log (EV-Ladebuch) for Home Assistant
 
-Note - this ist the First test Version. I‘m allready work on it!
+Note: This is an early test version – feedback welcome via Issues.
 
 Combines the charging sessions **evcc** records at home with the sessions you charge
 **elsewhere** (public chargers, supermarket, work …) and turns them into statistics:
