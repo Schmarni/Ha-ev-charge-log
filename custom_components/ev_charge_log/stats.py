@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 
 SOURCE_EVCC = "evcc"
@@ -124,6 +124,7 @@ class Stats:
     battery_capacity: float | None = None
     wltp_consumption: float | None = None
     ev_co2_kg: float = 0.0
+    start_odometer: float = 0.0
     monthly: list[dict[str, Any]] = field(default_factory=list)
     recent: list[dict[str, Any]] = field(default_factory=list)
 
@@ -229,7 +230,7 @@ def compute(
     *,
     now: datetime,
     current_odometer: float | None,
-    start_odometer: float,
+    start_odometer: float | None,
     fuel_consumption: float,
     fuel_price: float,
     fuel_co2_per_l: float = 2.65,
@@ -237,6 +238,7 @@ def compute(
     battery_capacity: float | None = None,
     wltp_consumption: float | None = None,
     recent_count: int = 25,
+    tracking_start: date | None = None,
 ) -> Stats:
     """Compute all statistics."""
     st = Stats(
@@ -254,8 +256,17 @@ def compute(
             continue
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=now.tzinfo)
-        dated.append((dt.astimezone(now.tzinfo), s))
+        dt = dt.astimezone(now.tzinfo)
+        if tracking_start is not None and dt.date() < tracking_start:
+            continue  # before the start of tracking: ignore energy *and* km
+        dated.append((dt, s))
     dated.sort(key=lambda x: x[0])
+
+    if start_odometer is None:
+        # automatic: odometer at the first recorded session, else today's odometer
+        first = next((s["odometer"] for _, s in dated if s.get("odometer")), None)
+        start_odometer = first if first is not None else (current_odometer or 0.0)
+    st.start_odometer = start_odometer
 
     months: dict[str, Bucket] = {}
     month_odo_max: dict[str, float] = {}

@@ -10,7 +10,7 @@
  *   config_entry_id: abc123        # optional, fixes the car when several are set up
  */
 
-const CARD_VERSION = "0.5.0";
+const CARD_VERSION = "0.6.0";
 const DOMAIN = "ev_charge_log";
 
 const I18N = {

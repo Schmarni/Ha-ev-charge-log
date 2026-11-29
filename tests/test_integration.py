@@ -212,3 +212,22 @@ async def test_charging_timer(hass: HomeAssistant, aioclient_mock, freezer):
     await hass.services.async_call(DOMAIN, "cancel_timer", {}, blocking=True)
     await hass.async_block_till_done()
     assert hass.states.get(bs).state == "off"
+
+
+async def test_tracking_start(hass: HomeAssistant, aioclient_mock):
+    mock_evcc(aioclient_mock)
+    auto = MockConfigEntry(domain=DOMAIN, title="Auto", data={"url": URL},
+        options={"fuel_consumption": 6.0, "fuel_price": 1.8})
+    later = MockConfigEntry(domain=DOMAIN, title="Later", data={"url": URL},
+        options={"fuel_consumption": 6.0, "fuel_price": 1.8, "tracking_start": "2026-10-01"})
+    for e in (auto, later):
+        e.add_to_hass(hass)
+        assert await hass.config_entries.async_setup(e.entry_id)
+    await hass.async_block_till_done()
+    # complete history, automatic start = odometer of the first session (1000)
+    assert float(hass.states.get("sensor.auto_energy_total").state) == 30.0
+    st = hass.states.get("sensor.auto_distance_driven")
+    assert float(st.state) == 1000 and st.attributes["start_odometer"] == 1000
+    # from October: September session ignored, start = 1500
+    assert float(hass.states.get("sensor.later_energy_total").state) == 10.0
+    assert float(hass.states.get("sensor.later_distance_driven").state) == 500

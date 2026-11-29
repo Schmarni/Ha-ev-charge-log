@@ -17,6 +17,7 @@ CONF_FUEL_PRICE = "fuel_price"
 CONF_FUEL_PRICE_ENTITY = "fuel_price_entity"
 CONF_GRID_CO2 = "grid_co2"
 CONF_START_ODOMETER = "start_odometer"
+CONF_TRACKING_START = "tracking_start"
 CONF_SCAN_INTERVAL = "scan_interval"
 # legacy (v1): comma separated vehicle name parts
 CONF_VEHICLE_FILTER = "vehicle_filter"
@@ -27,7 +28,6 @@ DEFAULT_FUEL_TYPE = "diesel"
 DEFAULT_FUEL_CONSUMPTION = 6.0  # l/100 km
 DEFAULT_FUEL_PRICE = 1.80  # currency per litre
 DEFAULT_GRID_CO2 = 380  # g CO2 / kWh, German grid mix (approx.)
-DEFAULT_START_ODOMETER = 0
 DEFAULT_SCAN_INTERVAL = 5  # minutes
 
 FUEL_TYPES = ["diesel", "petrol"]

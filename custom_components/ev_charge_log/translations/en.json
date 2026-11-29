@@ -40,7 +40,8 @@
           "fuel_consumption": "Fuel car consumption",
           "fuel_price": "Fuel price",
           "fuel_price_entity": "Fuel price sensor (optional)",
-          "start_odometer": "Odometer at start",
+          "tracking_start": "Tracking starts on",
+          "start_odometer": "Odometer at start of tracking",
           "vehicle_filter": "Vehicle filter (optional)",
           "scan_interval": "Update interval"
         },
@@ -50,7 +51,8 @@
           "fuel_consumption": "Consumption of the comparison car in l/100 km.",
           "fuel_price": "Fixed price per litre, used when no price sensor is set.",
           "fuel_price_entity": "E.g. a Tankerkönig sensor for a live price.",
-          "start_odometer": "Distance is counted from this value.",
+          "tracking_start": "Only sessions from this date on are counted. Empty = complete evcc history.",
+          "start_odometer": "Distance is counted from here. Empty = odometer of the first recorded session. For a new car with complete history: the handover odometer.",
           "vehicle_filter": "Comma separated parts of evcc vehicle names. Empty = all vehicles.",
           "scan_interval": "How often evcc is polled."
         }
@@ -88,7 +90,8 @@
           "fuel_consumption": "Fuel car consumption",
           "fuel_price": "Fuel price",
           "fuel_price_entity": "Fuel price sensor (optional)",
-          "start_odometer": "Odometer at start",
+          "tracking_start": "Tracking starts on",
+          "start_odometer": "Odometer at start of tracking",
           "vehicle_filter": "Vehicle filter (optional)",
           "scan_interval": "Update interval"
         },
@@ -102,7 +105,8 @@
           "fuel_consumption": "Consumption of the comparison car in l/100 km.",
           "fuel_price": "Fixed price per litre, used when no price sensor is set.",
           "fuel_price_entity": "E.g. a Tankerkönig sensor for a live price.",
-          "start_odometer": "Distance is counted from this value.",
+          "tracking_start": "Only sessions from this date on are counted. Empty = complete evcc history.",
+          "start_odometer": "Distance is counted from here. Empty = odometer of the first recorded session. For a new car with complete history: the handover odometer.",
           "vehicle_filter": "Comma separated parts of evcc vehicle names. Empty = all vehicles.",
           "scan_interval": "How often evcc is polled."
         }

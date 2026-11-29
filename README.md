@@ -45,7 +45,13 @@ Setup has three steps:
    (evcc names can change over time – select all of them), usable battery capacity, WLTP consumption and an
    optional odometer sensor (needed without evcc).
 3. **Comparison car** – diesel or petrol, l/100 km, fuel price (fixed or a sensor, e.g. Tankerkönig),
-   odometer at handover and the CO₂ value used for public charging (g/kWh).
+   start of tracking and the CO₂ value used for public charging (g/kWh).
+
+**Start of tracking:** energy and distance must cover the same period.
+- *Tracking starts on* empty = the complete evcc history is used. Set a date (e.g. today) if evcc ran long before and
+  you don't want to back-fill public charging sessions – everything before is ignored.
+- *Odometer at start of tracking* empty = odometer of the first recorded session. For a new car whose complete
+  history is in evcc, enter the handover odometer instead.
 
 Several cars? Add the integration once per car and pick the matching evcc vehicle. The form card then shows a vehicle selector.
 

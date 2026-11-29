@@ -32,12 +32,12 @@ from .const import (
     CONF_FUEL_PRICE_ENTITY,
     CONF_SCAN_INTERVAL,
     CONF_START_ODOMETER,
+    CONF_TRACKING_START,
     CONF_URL,
     CONF_VEHICLE_FILTER,
     DEFAULT_FUEL_CONSUMPTION,
     DEFAULT_FUEL_PRICE,
     DEFAULT_SCAN_INTERVAL,
-    DEFAULT_START_ODOMETER,
     DOMAIN,
     RECENT_SESSIONS,
     SOURCE_MANUAL,
@@ -172,9 +172,14 @@ class EvChargeLogCoordinator(DataUpdateCoordinator[Stats]):
             self.evcc_sessions + self.manual_sessions,
             now=dt_util.now(),
             current_odometer=self.last_odometer,
-            start_odometer=float(
-                self.options.get(CONF_START_ODOMETER, DEFAULT_START_ODOMETER)
+            start_odometer=(
+                float(self.options[CONF_START_ODOMETER])
+                if self.options.get(CONF_START_ODOMETER) not in (None, "")
+                else None
             ),
+            tracking_start=dt_util.parse_date(self.options[CONF_TRACKING_START])
+            if self.options.get(CONF_TRACKING_START)
+            else None,
             fuel_consumption=float(
                 self.options.get(CONF_FUEL_CONSUMPTION, DEFAULT_FUEL_CONSUMPTION)
             ),

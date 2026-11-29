@@ -40,7 +40,8 @@
           "fuel_consumption": "Verbrauch Verbrenner",
           "fuel_price": "Kraftstoffpreis",
           "fuel_price_entity": "Kraftstoffpreis-Sensor (optional)",
-          "start_odometer": "Kilometerstand bei Übernahme",
+          "tracking_start": "Aufzeichnung ab",
+          "start_odometer": "Kilometerstand bei Beginn der Aufzeichnung",
           "vehicle_filter": "Fahrzeugfilter (optional)",
           "scan_interval": "Aktualisierungsintervall"
         },
@@ -50,7 +51,8 @@
           "fuel_consumption": "Verbrauch des Vergleichsfahrzeugs in l/100 km.",
           "fuel_price": "Fester Preis pro Liter, wird genutzt wenn kein Preis-Sensor gewählt ist.",
           "fuel_price_entity": "Z. B. ein Tankerkönig-Sensor für den aktuellen Preis.",
-          "start_odometer": "Ab diesem Wert wird die gefahrene Strecke gezählt.",
+          "tracking_start": "Nur Ladungen ab diesem Datum werden gezählt. Leer = komplette evcc-Historie.",
+          "start_odometer": "Ab hier wird die Strecke gezählt. Leer = km-Stand der ersten erfassten Ladung. Bei Neuwagen mit kompletter Historie: km-Stand bei Übergabe.",
           "vehicle_filter": "Kommagetrennte Teile der evcc-Fahrzeugnamen. Leer = alle Fahrzeuge.",
           "scan_interval": "Wie oft evcc abgefragt wird."
         }
@@ -88,7 +90,8 @@
           "fuel_consumption": "Verbrauch Verbrenner",
           "fuel_price": "Kraftstoffpreis",
           "fuel_price_entity": "Kraftstoffpreis-Sensor (optional)",
-          "start_odometer": "Kilometerstand bei Übernahme",
+          "tracking_start": "Aufzeichnung ab",
+          "start_odometer": "Kilometerstand bei Beginn der Aufzeichnung",
           "vehicle_filter": "Fahrzeugfilter (optional)",
           "scan_interval": "Aktualisierungsintervall"
         },
@@ -102,7 +105,8 @@
           "fuel_consumption": "Verbrauch des Vergleichsfahrzeugs in l/100 km.",
           "fuel_price": "Fester Preis pro Liter, wird genutzt wenn kein Preis-Sensor gewählt ist.",
           "fuel_price_entity": "Z. B. ein Tankerkönig-Sensor für den aktuellen Preis.",
-          "start_odometer": "Ab diesem Wert wird die gefahrene Strecke gezählt.",
+          "tracking_start": "Nur Ladungen ab diesem Datum werden gezählt. Leer = komplette evcc-Historie.",
+          "start_odometer": "Ab hier wird die Strecke gezählt. Leer = km-Stand der ersten erfassten Ladung. Bei Neuwagen mit kompletter Historie: km-Stand bei Übergabe.",
           "vehicle_filter": "Kommagetrennte Teile der evcc-Fahrzeugnamen. Leer = alle Fahrzeuge.",
           "scan_interval": "Wie oft evcc abgefragt wird."
         }

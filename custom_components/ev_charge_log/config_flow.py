@@ -28,6 +28,7 @@ from .const import (
     CONF_ODOMETER_ENTITY,
     CONF_SCAN_INTERVAL,
     CONF_START_ODOMETER,
+    CONF_TRACKING_START,
     CONF_URL,
     CONF_USE_EVCC,
     CONF_VEHICLE_FILTER,
@@ -39,7 +40,6 @@ from .const import (
     DEFAULT_GRID_CO2,
     DEFAULT_NAME,
     DEFAULT_SCAN_INTERVAL,
-    DEFAULT_START_ODOMETER,
     DEFAULT_URL,
     DOMAIN,
     FUEL_TYPES,
@@ -112,10 +112,12 @@ def _comparison_schema(current: dict[str, Any]) -> dict[Any, Any]:
         vol.Optional(CONF_FUEL_PRICE_ENTITY, description=_suggested(current, CONF_FUEL_PRICE_ENTITY)): (
             selector.EntitySelector(selector.EntitySelectorConfig(domain="sensor"))
         ),
-        vol.Required(
-            CONF_START_ODOMETER,
-            default=current.get(CONF_START_ODOMETER, DEFAULT_START_ODOMETER),
-        ): _box(0, 1_000_000, 1, "km"),
+        vol.Optional(CONF_TRACKING_START, description=_suggested(current, CONF_TRACKING_START)): (
+            selector.DateSelector()
+        ),
+        vol.Optional(CONF_START_ODOMETER, description=_suggested(current, CONF_START_ODOMETER)): (
+            _box(0, 1_000_000, 1, "km")
+        ),
         vol.Required(
             CONF_GRID_CO2, default=current.get(CONF_GRID_CO2, DEFAULT_GRID_CO2)
         ): _box(0, 1500, 1, "g/kWh"),
